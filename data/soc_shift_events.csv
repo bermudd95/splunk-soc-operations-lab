@@ -1,0 +1,17 @@
+_time,sourcetype,event_type,host,user,src_ip,dest_ip,action,event_id,process_name,parent_process,command_line,dns_query,url,bytes_out,severity,asset_criticality,department,ticket_id,notes
+2026-11-18T09:00:00,WinEventLog:Security,logon,ws-fin-014,j.smith,10.20.8.31,ws-fin-014,success,4624,,,,,,0,informational,medium,Finance,,Routine interactive or service logon
+2026-11-18T09:04:00,WinEventLog:Security,logon,ws-sales-021,a.chen,10.20.4.25,ws-sales-021,success,4624,,,,,,0,informational,medium,Sales,,Routine interactive or service logon
+2026-11-18T09:08:00,WinEventLog:Security,logon,ws-hr-006,j.smith,10.20.8.31,ws-hr-006,success,4624,,,,,,0,informational,medium,HR,,Routine interactive or service logon
+2026-11-18T09:10:00,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:10:15,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:10:30,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:11:00,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:11:15,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:11:30,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:11:45,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:12:00,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:12:15,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:12:30,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:12:45,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:13:00,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,failure,4625,,,,,,0,high,high,IT,INC-1001,Repeated failed logons from one external source
+2026-11-18T09:15:00,WinEventLog:Security,authentication,srv-app-02,administrator,198.51.100.77,srv-app-02,success,4624,,,,,,0,critical,high,IT,INC-1001,Success follows repeated failures; validate account owner and source
