@@ -1,0 +1,9 @@
+# Detection: Encoded PowerShell Spawned by Office Process
+# MITRE ATT&CK: T1059.001 — PowerShell
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=process process_name=powershell.exe
+| where match(lower(command_line), "-enc|-encodedcommand") AND match(lower(parent_process), "winword|excel|powerpnt|outlook")
+| table _time host user parent_process command_line ticket_id
+| eval detection="Office-spawned encoded PowerShell", severity="high"

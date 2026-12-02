@@ -1,0 +1,9 @@
+# Detection: Potential LSASS Credential Dumping
+# MITRE ATT&CK: T1003.001 — LSASS Memory
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=process_access
+| where match(lower(process_name), "rundll32|procdump|taskmgr") AND match(lower(command_line), "lsass|comsvcs|minidump")
+| table _time host user process_name parent_process command_line ticket_id
+| eval detection="Potential LSASS memory access", severity="critical"

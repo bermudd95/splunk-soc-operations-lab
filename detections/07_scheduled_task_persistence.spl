@@ -1,0 +1,9 @@
+# Detection: Unusual Scheduled Task Creation
+# MITRE ATT&CK: T1053.005 — Scheduled Task
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=service_task action=created
+| where match(lower(command_line), "/create") AND match(lower(command_line), "programdata|appdata|\\temp\\")
+| table _time host user process_name command_line ticket_id
+| eval detection="Unusual scheduled task creation", severity="high"

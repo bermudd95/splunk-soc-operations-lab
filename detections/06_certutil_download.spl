@@ -1,0 +1,9 @@
+# Detection: Certutil Remote File Retrieval
+# MITRE ATT&CK: T1105 — Ingress Tool Transfer
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=process process_name=certutil.exe
+| where match(lower(command_line), "urlcache") AND match(lower(command_line), "-f|-split")
+| table _time host user parent_process command_line ticket_id
+| eval detection="Certutil remote retrieval", severity="high"

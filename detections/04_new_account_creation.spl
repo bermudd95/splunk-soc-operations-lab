@@ -1,0 +1,8 @@
+# Detection: Unexpected Account Creation
+# MITRE ATT&CK: T1136.001 — Create Account: Local Account
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=account_create action=created
+| table _time host user src_ip event_id department ticket_id notes
+| eval detection="New account created", severity="high"

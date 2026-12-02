@@ -1,0 +1,8 @@
+# Detection: Privileged Group Membership Change
+# MITRE ATT&CK: T1098 — Account Manipulation
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=group_change action=added
+| stats count values(user) AS actor values(host) AS affected_host values(src_ip) AS source by event_id
+| eval detection="Privileged group membership change", severity="high"

@@ -1,0 +1,9 @@
+# Detection: Suspicious Service Installation
+# MITRE ATT&CK: T1543.003 — Windows Service
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=service_install action=installed
+| where match(lower(command_line), "programdata|appdata|\\temp\\")
+| table _time host user process_name command_line ticket_id
+| eval detection="Service installed from user-writable path", severity="high"

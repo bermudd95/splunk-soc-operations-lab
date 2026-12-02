@@ -1,0 +1,10 @@
+# Detection: Successful Authentication After Failure Burst
+# MITRE ATT&CK: T1078 — Valid Accounts
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=authentication
+| sort 0 src_ip _time
+| streamstats time_window=15m count(eval(action="failure")) AS prior_failures by src_ip user host
+| where action="success" AND prior_failures >= 5
+| eval detection="Success after repeated failures", severity="critical"

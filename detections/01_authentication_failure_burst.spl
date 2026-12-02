@@ -1,0 +1,10 @@
+# Detection: Authentication Failure Burst
+# MITRE ATT&CK: T1110 — Brute Force
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=authentication action=failure
+| bin _time span=5m
+| stats count values(user) AS targeted_users values(host) AS targeted_hosts by src_ip _time
+| where count >= 8
+| eval detection="Authentication failure burst", severity="high"
