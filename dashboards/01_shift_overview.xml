@@ -1,0 +1,61 @@
+<form version="1.1">
+  <label>Shift Overview</label>
+  <description>Operational view for the synthetic six-hour SOC shift. Data is simulated.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time_tok" searchWhenChanged="true">
+      <label>Time range</label>
+      <default>
+        <earliest>2026-11-18T09:00:00</earliest>
+        <latest>2026-11-18T16:00:00</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>Event volume by hour</title>
+      <chart>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv | timechart span=1h count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">column</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Severity distribution</title>
+      <chart>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv | stats count by severity | sort - count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Top affected hosts</title>
+      <chart>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv | stats count by host | sort - count | head 10</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Shift activity summary</title>
+      <table>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv | stats count dc(host) AS hosts dc(user) AS users values(event_type) AS event_categories</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="count">20</option>
+      </table>
+    </panel>
+  </row>
+</form>

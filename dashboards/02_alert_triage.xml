@@ -1,0 +1,39 @@
+<form version="1.1">
+  <label>Alert Triage</label>
+  <description>Prioritized queue for high and critical synthetic events during the shift.</description>
+  <fieldset submitButton="false">
+    <input type="time" token="time_tok" searchWhenChanged="true">
+      <label>Time range</label>
+      <default>
+        <earliest>2026-11-18T09:00:00</earliest>
+        <latest>2026-11-18T16:00:00</latest>
+      </default>
+    </input>
+  </fieldset>
+  <row>
+    <panel>
+      <title>High and critical activity</title>
+      <table>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv severity IN (high,critical) | table _time severity event_type host user src_ip dest_ip ticket_id notes | sort - _time</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="count">20</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Open tickets in the dataset</title>
+      <table>
+        <search type="inline">
+          <query>index=soc_lab sourcetype=soc:shift:csv ticket_id=* | stats count values(severity) AS severities values(event_type) AS types by ticket_id | sort - count</query>
+          <earliest>$time_tok.earliest$</earliest>
+          <latest>$time_tok.latest$</latest>
+        </search>
+        <option name="count">20</option>
+      </table>
+    </panel>
+  </row>
+</form>
