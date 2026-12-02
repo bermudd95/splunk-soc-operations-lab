@@ -1,0 +1,9 @@
+# Detection: Suspicious Phishing Email Delivery
+# MITRE ATT&CK: T1566.002 — Spearphishing Link
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=email action=delivered
+| where match(lower(url), "login|verify|secure|account") OR match(lower(url), "\\.example")
+| table _time host user src_ip url department ticket_id
+| eval detection="Potential phishing email delivered", severity="high"

@@ -1,0 +1,10 @@
+# Detection: Potential Internal Network Scanning
+# MITRE ATT&CK: T1046 — Network Service Discovery
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=network action=allowed
+| stats dc(dest_ip) AS unique_destinations values(dest_ip) AS destinations by src_ip user
+| where unique_destinations >= 10
+| eval detection="Potential network scan", severity="medium"
+| table src_ip user unique_destinations destinations detection severity

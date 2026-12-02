@@ -1,0 +1,10 @@
+# Detection: Repeated Query to Suspicious or Low-Prevalence Domain
+# MITRE ATT&CK: T1071.004 — DNS
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=dns
+| stats count dc(host) AS unique_hosts values(user) AS users by dns_query
+| where count >= 3 AND unique_hosts <= 2
+| table dns_query count unique_hosts users
+| eval detection="Repeated low-prevalence DNS query", severity="medium"

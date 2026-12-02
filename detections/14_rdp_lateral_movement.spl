@@ -1,0 +1,10 @@
+# Detection: RDP Logons Across Multiple Hosts
+# MITRE ATT&CK: T1021.001 — Remote Desktop Protocol
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=authentication action=success event_id=4624
+| stats dc(host) AS host_count values(host) AS target_hosts values(user) AS users by src_ip
+| where host_count >= 3
+| eval detection="RDP-style multi-host logon pattern", severity="high"
+| table src_ip users host_count target_hosts detection severity

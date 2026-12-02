@@ -1,0 +1,8 @@
+# Detection: Windows Security Audit Log Cleared
+# MITRE ATT&CK: T1070.001 — Clear Windows Event Logs
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=log_clear event_id=1102
+| table _time host user src_ip event_id ticket_id notes
+| eval detection="Security audit log cleared", severity="critical"

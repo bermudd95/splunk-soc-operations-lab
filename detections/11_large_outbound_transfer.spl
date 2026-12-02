@@ -1,0 +1,10 @@
+# Detection: Large Outbound Data Transfer
+# MITRE ATT&CK: T1041 — Exfiltration Over C2 Channel
+# Purpose: Identify the simulated behavior represented by this search.
+# Run against the synthetic soc_lab dataset; validate fields and thresholds in your environment.
+
+index=soc_lab sourcetype=soc:shift:csv event_type=network action=allowed
+| stats sum(bytes_out) AS total_bytes values(dest_ip) AS destinations values(user) AS users by host
+| where total_bytes > 500000000
+| eval total_mb=round(total_bytes/1024/1024,2), detection="Large outbound transfer", severity="high"
+| table host users destinations total_mb detection severity
