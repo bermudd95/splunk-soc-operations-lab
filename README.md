@@ -2,17 +2,22 @@
 
 A synthetic six-hour SOC analyst shift built for portfolio demonstration and hands-on practice with Splunk Enterprise.
 
-The lab supplies a compact, self-contained dataset, 15 scenario-oriented SPL detections mapped to MITRE ATT&CK techniques, four operational dashboards, and supporting documentation for alert triage, false-positive analysis, and shift handoff.
+The lab supplies a compact, self-contained dataset, 15 scenario-oriented SPL detections mapped to MITRE ATT&CK techniques, four operational dashboards (screenshot evidence + optional Simple XML), and supporting documentation for alert triage, false-positive analysis, and shift handoff.
 
 ## Repository layout
 
-```
+```text
 splunk-soc-operations-lab/
 ├── README.md
 ├── data/
 │   └── soc_shift_events.csv
 ├── dashboards/
-│   ├── 01_shift_overview.xml
+│   ├── screenshots/          # Primary portfolio evidence (JPG)
+│   │   ├── 01_shift_overview.jpg
+│   │   ├── 02_alert_triage.jpg
+│   │   ├── 03_identity_endpoint.jpg
+│   │   └── 04_network_threats.jpg
+│   ├── 01_shift_overview.xml # Optional Splunk import
 │   ├── 02_alert_triage.xml
 │   ├── 03_identity_endpoint.xml
 │   └── 04_network_threats.xml
@@ -36,8 +41,8 @@ splunk-soc-operations-lab/
 
 ## Environment
 
-- Splunk Enterprise (local or lab instance)
-- Splunk Search & Reporting with Classic Simple XML dashboard support
+- Splunk Enterprise (local or lab instance) — optional if you only need portfolio screenshots + SPL review
+- Splunk Search & Reporting with Classic Simple XML dashboard support (for XML import)
 - Synthetic CSV telemetry supplied in `data/`
 
 The searches use a common index name, `soc_lab`, and normalized fields in the sample CSV. Change the index or field names if your ingestion configuration differs.
@@ -65,14 +70,37 @@ The same searches are represented as saved searches in `splunk_app/default/saved
 
 ## Four operational dashboards
 
-The XML dashboards are designed for a Splunk app or dashboard import workflow:
+Portfolio evidence is the **dashboard screenshots** under `dashboards/screenshots/`. They illustrate the four operational views used during the synthetic shift. Simple XML remains available for optional import into a Splunk instance.
 
-1. **Shift Overview** — High-level activity, severity distribution, and host/user summary for the simulated shift.
-2. **Alert Triage** — Prioritized high/critical events and quick context for queue processing.
-3. **Identity & Endpoint** — Authentication, account/group changes, and suspicious process activity.
-4. **Network Threats** — DNS, outbound transfer, scanning, and phishing-related network indicators.
+### 1. Shift Overview
 
-Dashboard panels use the `soc_lab` index and the normalized sample fields. Import each XML dashboard through Splunk's dashboard management interface or place the XML in the app's `local/data/ui/views/` directory.
+![Shift Overview](dashboards/screenshots/01_shift_overview.jpg)
+
+High-level activity: event volume by hour, severity distribution, top hosts, and shift summary stats.
+
+### 2. Alert Triage
+
+![Alert Triage](dashboards/screenshots/02_alert_triage.jpg)
+
+Prioritized high/critical events and ticket-oriented queue context.
+
+### 3. Identity & Endpoint
+
+![Identity and Endpoint](dashboards/screenshots/03_identity_endpoint.jpg)
+
+Authentication failures, privileged group changes, and suspicious process activity (e.g. encoded PowerShell, certutil).
+
+### 4. Network Threats
+
+![Network Threats](dashboards/screenshots/04_network_threats.jpg)
+
+Rare DNS, outbound transfer patterns, scanning indicators, and phishing-related network signals.
+
+### Optional XML import
+
+If you run Splunk locally, the matching Simple XML files still live in `dashboards/`. Import through the dashboard management UI or place XML under an app’s `local/data/ui/views/` directory. Panels target `index=soc_lab` and the normalized sample fields.
+
+> Screenshots are illustrative renders of the intended operational layout for portfolio review. Live charts in your Splunk instance will reflect whatever data you have ingested.
 
 ## Six-hour shift workflow
 
@@ -89,12 +117,12 @@ The lab includes benign activity intended to exercise analyst judgment, includin
 - The dataset is synthetic and intentionally small; it is suitable for demonstrating workflow, not measuring real-world detection efficacy.
 - Some detections are scenario-oriented and may require field adjustments depending on the Splunk ingestion method and CIM normalization.
 - ATT&CK mappings identify the behavior represented by the simulation; they do not prove that a real adversary used the technique.
-- The dashboard XML and saved-search configuration should be validated against the Splunk Enterprise version used.
+- Dashboard screenshots are portfolio illustrations; XML/saved searches should be validated against the Splunk Enterprise version used if you import them.
 - No SOAR automation, external threat-intelligence enrichment, or production alert delivery is implemented.
 
 ## Skills demonstrated
 
-Splunk SPL · SIEM alert triage · MITRE ATT&CK · Windows event analysis · Sysmon telemetry · identity monitoring · network security monitoring · false-positive analysis · operational documentation · dashboard development.
+Splunk SPL · SIEM alert triage · MITRE ATT&CK · Windows event analysis · Sysmon telemetry · identity monitoring · network security monitoring · false-positive analysis · operational documentation · dashboard design.
 
 ## Disclaimer
 
